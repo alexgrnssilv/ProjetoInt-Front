@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import api from '../api/api';
 import {
     FileText,
@@ -8,12 +8,24 @@ import {
     Award,
     LogOut,
     Bell,
-    X
+    X,
+    Sparkles,
+    RefreshCw,
+    TrendingUp
 } from 'lucide-react';
 import RadarPerformance from '../components/RadarPerformance';
 import { useAuth } from '../context/AuthContext';
 import { generatePDF } from '../utils/pdfGenerator';
 import { useNavigate } from 'react-router-dom';
+
+const FRASES_MOTIVACIONAIS = [
+    { texto: 'O sucesso é a soma de pequenos esforços repetidos dia após dia.', autor: 'Robert Collier' },
+    { texto: 'A excelência não é um ato, mas um hábito construído com consistência.', autor: 'Aristóteles' },
+    { texto: 'Feedback contínuo é a ponte entre quem você é hoje e o profissional que deseja ser.', autor: 'SkillTrack 360' },
+    { texto: 'Talento vence jogos, mas trabalho em equipe e inteligência vencem campeonatos.', autor: 'Michael Jordan' },
+    { texto: 'Grandes resultados nascem quando a disciplina encontra o propósito.', autor: 'SkillTrack 360' },
+    { texto: 'Aprender algo novo todos os dias é o caminho mais seguro para evoluir na carreira.', autor: 'SkillTrack 360' }
+];
 
 const UserFeedback = () => {
     const { usuario } = useAuth();
@@ -23,7 +35,44 @@ const UserFeedback = () => {
     const [pendentes, setPendentes] = useState([]);
     const [autoPendente, setAutoPendente] = useState(false);
     const [notificacoesAbertas, setNotificacoesAbertas] = useState(false);
+    const [fraseAtual, setFraseAtual] = useState(() => FRASES_MOTIVACIONAIS[0]);
+    const [carregandoFrase, setCarregandoFrase] = useState(false);
     const navigate = useNavigate();
+
+    const buscarFraseMotivacional = useCallback(async () => {
+        setCarregandoFrase(true);
+        try {
+            const resp = await fetch('https://dummyjson.com/quotes/random');
+            if (resp.ok) {
+                const json = await resp.json();
+                if (json?.quote) {
+                    setFraseAtual({ texto: json.quote, autor: json.author || 'Inspiração' });
+                    return;
+                }
+            }
+            throw new Error('Fallback local');
+        } catch {
+            setFraseAtual((prev) => {
+                const proximas = FRASES_MOTIVACIONAIS.filter((f) => f.texto !== prev.texto);
+                return proximas[Math.floor(Math.random() * proximas.length)] || FRASES_MOTIVACIONAIS[0];
+            });
+        } finally {
+            setCarregandoFrase(false);
+        }
+    }, []);
+
+    useEffect(() => {
+        const intervalo = setInterval(() => {
+            setFraseAtual((prev) => {
+                const idx = FRASES_MOTIVACIONAIS.findIndex((f) => f.texto === prev.texto);
+                if (idx >= 0) {
+                    return FRASES_MOTIVACIONAIS[(idx + 1) % FRASES_MOTIVACIONAIS.length];
+                }
+                return FRASES_MOTIVACIONAIS[0];
+            });
+        }, 12000);
+        return () => clearInterval(intervalo);
+    }, []);
 
     useEffect(() => {
         const fetchFeedback = async () => {
@@ -111,8 +160,15 @@ const UserFeedback = () => {
         }
     };
 
+    const getBarColor = (nota) => {
+        if (nota >= 9) return { bar: 'bg-teal-400', text: 'text-teal-400', label: 'Superou' };
+        if (nota >= 7) return { bar: 'bg-emerald-400', text: 'text-emerald-400', label: 'Atingiu' };
+        if (nota >= 5) return { bar: 'bg-amber-400', text: 'text-amber-400', label: 'Em Desenv.' };
+        return { bar: 'bg-rose-400', text: 'text-rose-400', label: 'Crítico' };
+    };
+
     return (
-        <div className="page-shell feedback-page" style={{ maxWidth: '900px', margin: '0 auto', padding: '100px 24px 60px 24px', minHeight: '100vh' }} id="report-content">
+        <div className="page-shell feedback-page w-full min-h-screen" id="report-content">
             <header className="page-header feedback-header flex flex-col md:flex-row items-center justify-between mb-10 gap-6">
                 <div className="flex items-center gap-5">
                     <div className="w-16 h-16 bg-blue-600/20 rounded-2xl flex items-center justify-center text-blue-500 shrink-0">
@@ -254,38 +310,112 @@ const UserFeedback = () => {
             )}
             </div>
 
-            {/* ===== SEÇÃO RADAR ===== */}
-            <div className="content-panel feedback-panel feedback-performance-panel glass-card p-8 sm:p-10 mb-10">
-                <div className="flex items-center gap-3 mb-8">
-                    <Award className="text-blue-500" />
-                    <h2 className="font-bold uppercase tracking-widest text-sm text-slate-400">Radar de Competências</h2>
-                </div>
-                <RadarPerformance
-                    nomeColaborador="Seu Perfil"
-                    dados={radarItems.map(r => ({ competencia: r.competencia, nota: r.nota }))}
-                />
-                <div className="mt-8 grid grid-cols-2 gap-6">
-                    <div className="feedback-metric">
-                        <p className="text-[10px] font-bold text-slate-500 uppercase mb-2">Média Geral (360°)</p>
-                        <p className="text-2xl font-black">
-                            {radarItems.length > 0
-                                ? (radarItems.reduce((acc, curr) => acc + (curr.nota || 0), 0) / radarItems.length).toFixed(1)
-                                : '0.0'}
-                        </p>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                {/* ===== COLUNA ESQUERDA: RADAR + DETALHAMENTO ===== */}
+                <div className="lg:col-span-7 space-y-6">
+                    <div className="content-panel feedback-panel feedback-performance-panel glass-card p-6 sm:p-8">
+                        <div className="flex items-center justify-between gap-3 mb-6">
+                            <div className="flex items-center gap-3">
+                                <Award className="text-blue-500" />
+                                <h2 className="font-bold uppercase tracking-widest text-sm text-slate-300">Radar de Competências</h2>
+                            </div>
+                            <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-teal-500/10 text-teal-400 border border-teal-500/20">
+                                Visão 360°
+                            </span>
+                        </div>
+                        <RadarPerformance
+                            nomeColaborador="Seu Perfil"
+                            dados={radarItems.map(r => ({ competencia: r.competencia, nota: r.nota }))}
+                        />
+                        <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-4 pt-5 border-t border-slate-800">
+                            <div className="feedback-metric">
+                                <p className="text-[10px] font-bold text-slate-500 uppercase mb-1">Média Geral (360°)</p>
+                                <p className="text-2xl font-black">
+                                    {radarItems.length > 0
+                                        ? (radarItems.reduce((acc, curr) => acc + (curr.nota || 0), 0) / radarItems.length).toFixed(1)
+                                        : '0.0'}
+                                </p>
+                            </div>
+                            <div className="feedback-metric">
+                                <p className="text-[10px] font-bold text-slate-500 uppercase mb-1">Autoavaliação</p>
+                                <p className="text-2xl font-black text-blue-500">
+                                    {radarItems.filter(r => r.auto !== null).length > 0
+                                        ? (radarItems.reduce((acc, curr) => acc + (curr.auto || 0), 0) / radarItems.filter(r => r.auto !== null).length).toFixed(1)
+                                        : '0.0'}
+                                </p>
+                            </div>
+                            <div className="feedback-metric col-span-2 sm:col-span-1">
+                                <p className="text-[10px] font-bold text-slate-500 uppercase mb-1">Competências</p>
+                                <p className="text-2xl font-black text-slate-200">{radarItems.length}</p>
+                            </div>
+                        </div>
                     </div>
-                    <div className="feedback-metric">
-                        <p className="text-[10px] font-bold text-slate-500 uppercase mb-2">Autoavaliação</p>
-                        <p className="text-2xl font-black text-blue-500">
-                            {radarItems.filter(r => r.auto !== null).length > 0
-                                ? (radarItems.reduce((acc, curr) => acc + (curr.auto || 0), 0) / radarItems.filter(r => r.auto !== null).length).toFixed(1)
-                                : '0.0'}
-                        </p>
-                    </div>
-                </div>
-            </div>
 
-            {/* ===== SEÇÃO NOTIFICAÇÕES ===== */}
-            <div hidden className="content-panel feedback-panel feedback-history-panel glass-card p-8 sm:p-10">
+                    {/* Detalhamento por Competência */}
+                    {radarItems.length > 0 && (
+                        <div className="content-panel feedback-panel glass-card p-6 sm:p-8">
+                            <div className="flex items-center gap-3 mb-5 pb-4 border-b border-slate-800">
+                                <TrendingUp className="text-teal-400" size={20} />
+                                <h2 className="font-bold uppercase tracking-widest text-sm text-slate-300">Detalhamento por Competência</h2>
+                            </div>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                {radarItems.map((item, idx) => {
+                                    const nota = Number(item.nota || 0);
+                                    const estilo = getBarColor(nota);
+                                    return (
+                                        <div key={idx} className="bg-slate-900/70 border border-slate-800 rounded-xl p-4">
+                                            <div className="flex items-center justify-between gap-2 mb-2">
+                                                <span className="text-sm font-bold text-slate-200 truncate">{item.competencia}</span>
+                                                <span className={`text-xs font-black ${estilo.text}`}>{nota.toFixed(1)}</span>
+                                            </div>
+                                            <div className="w-full h-2 bg-slate-800 rounded-full overflow-hidden mb-1.5">
+                                                <div
+                                                    className={`h-full rounded-full transition-all duration-500 ${estilo.bar}`}
+                                                    style={{ width: `${Math.min(100, Math.max(0, nota * 10))}%` }}
+                                                />
+                                            </div>
+                                            <div className="flex items-center justify-between text-[11px] text-slate-400">
+                                                <span>Nível: <strong className={estilo.text}>{estilo.label}</strong></span>
+                                                {item.auto !== null && item.auto !== undefined && (
+                                                    <span>Auto: {Number(item.auto).toFixed(1)}</span>
+                                                )}
+                                            </div>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                    )}
+                </div>
+
+                {/* ===== COLUNA DIREITA: MOTIVAÇÃO (API) + HISTÓRICO DE FEEDBACKS ===== */}
+                <div className="lg:col-span-5 space-y-6">
+                    {/* Card de Motivação com API */}
+                    <div className="content-panel glass-card p-6 border-teal-500/30 bg-gradient-to-br from-slate-900/95 to-teal-950/30">
+                        <div className="flex items-center justify-between gap-3 mb-4">
+                            <div className="flex items-center gap-2 text-teal-400">
+                                <Sparkles size={18} />
+                                <span className="text-xs font-extrabold uppercase tracking-widest">Inspiração do Dia</span>
+                            </div>
+                            <button
+                                type="button"
+                                onClick={buscarFraseMotivacional}
+                                disabled={carregandoFrase}
+                                className="px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-teal-300 border border-slate-700 text-[11px] font-bold flex items-center gap-1.5 transition-all cursor-pointer disabled:opacity-50"
+                                title="Buscar nova frase motivacional"
+                            >
+                                <RefreshCw size={12} className={carregandoFrase ? 'animate-spin' : ''} />
+                                <span>Nova frase</span>
+                            </button>
+                        </div>
+                        <blockquote className="text-slate-100 text-sm sm:text-base font-medium italic leading-relaxed mb-3">
+                            “{fraseAtual.texto}”
+                        </blockquote>
+                        <p className="text-xs font-bold text-teal-400 text-right">— {fraseAtual.autor}</p>
+                    </div>
+
+                    {/* ===== SEÇÃO NOTIFICAÇÕES ===== */}
+                    <div className="content-panel feedback-panel feedback-history-panel glass-card p-6 sm:p-8">
                 <h2 className="font-bold flex items-center gap-3 mb-8 text-lg">
                     <MessageSquare className="text-blue-400" size={22} /> Histórico de Notificações e Planos de Ação
                 </h2>
@@ -391,6 +521,8 @@ const UserFeedback = () => {
                         </div>
                     );
                 })()}
+                    </div>
+                </div>
             </div>
         </div>
     );

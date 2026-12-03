@@ -1798,11 +1798,12 @@
 .assessment-page {
   width: 100%;
   min-height: 100vh;
-  padding: 0.5rem clamp(1rem, 3vw, 3rem) 5rem;
+  padding: 0.5rem clamp(1.25rem, 3vw, 3rem) 4rem;
 }
 
 .assessment-shell {
-  width: min(100%, 62rem) !important;
+  width: 100% !important;
+  max-width: 100% !important;
   padding-top: 0.5rem !important;
   margin: 0 auto;
 }
@@ -2245,11 +2246,11 @@
 
 @media (max-width: 800px) {
   .assessment-page .score-panel h3 {
-    text-align: center;
+    text-align: left;
   }
 
   .assessment-page .score-panel > div:last-child {
-    justify-content: center;
+    justify-content: flex-start;
   }
 }
 
@@ -2430,11 +2431,12 @@
   }
 }
 
-/* Feedback report: broad reading surface and compact performance indicators. */
+/* Feedback report: full-width responsive reading surface. */
+.feedback-page,
 .feedback-page[style] {
-  max-width: 1180px !important;
-  padding-right: clamp(1rem, 5vw, 4rem) !important;
-  padding-left: clamp(1rem, 5vw, 4rem) !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 1.5rem clamp(1.25rem, 3vw, 3rem) 4rem !important;
 }
 
 .feedback-performance-panel,

@@ -138,50 +138,107 @@ const AdminEvaluation = () => {
         <main className="page-shell assessment-page-wrapper">
             <Navbar />
 
-            <div className="assessment-page w-full flex justify-center items-start px-3 sm:px-6 pb-12">
-                <div className="assessment-shell w-full max-w-4xl">
+            <div className="assessment-page w-full pb-12">
+                <div className="assessment-shell w-full">
                     {/* ETAPA 1: APRESENTAÇÃO */}
                     {step === 1 && (
-                        <div className="assessment-intro glass-card p-6 sm:p-10 text-center relative overflow-hidden">
-                            <div className="w-16 h-16 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center mx-auto mb-6 shadow-lg shadow-blue-500/5">
-                                <ClipboardList size={32} />
-                            </div>
-                            <span className="page-kicker block mb-2">Liderança Direta</span>
-                            <h1 className="text-2xl sm:text-3xl font-black mb-4 text-white">Avaliação de Desempenho</h1>
-                            <p className="text-slate-300 text-sm sm:text-base max-w-lg mx-auto mb-8 leading-relaxed">
-                                Avalie com precisão as competências do colaborador. Esta avaliação possui peso de 50% na consolidação dos resultados do ciclo.
-                            </p>
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                            <div className="lg:col-span-7 assessment-intro glass-card p-6 sm:p-10 text-center relative overflow-hidden flex flex-col justify-center">
+                                <div className="w-16 h-16 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center mx-auto mb-6 shadow-lg shadow-blue-500/5">
+                                    <ClipboardList size={32} />
+                                </div>
+                                <span className="page-kicker block mb-2">Liderança Direta</span>
+                                <h1 className="text-2xl sm:text-3xl font-black mb-4 text-white">Avaliação de Desempenho</h1>
+                                <p className="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mb-8 leading-relaxed">
+                                    Avalie com precisão as competências do colaborador. Esta avaliação possui peso de 50% na consolidação dos resultados do ciclo.
+                                </p>
 
-                            {/* Cartão de Detalhes do Avaliado */}
-                            <div className="bg-slate-900/70 border border-slate-700/70 rounded-2xl p-5 sm:p-6 text-left mb-8 max-w-md mx-auto shadow-inner">
-                                <div className="flex items-center gap-4 mb-4 pb-4 border-b border-white/10">
-                                    <div className="w-12 h-12 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center shrink-0">
-                                        <UserCircle2 size={28} />
+                                {/* Cartão de Detalhes do Avaliado */}
+                                <div className="bg-slate-900/70 border border-slate-700/70 rounded-2xl p-5 sm:p-6 text-left mb-8 w-full max-w-lg mx-auto shadow-inner">
+                                    <div className="flex items-center gap-4 mb-4 pb-4 border-b border-white/10">
+                                        <div className="w-12 h-12 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center shrink-0">
+                                            <UserCircle2 size={28} />
+                                        </div>
+                                        <div className="min-w-0">
+                                            <div className="text-base font-bold text-white truncate">{avaliado.nome}</div>
+                                            <div className="text-xs text-slate-400 truncate mt-0.5">{avaliado.email}</div>
+                                        </div>
                                     </div>
-                                    <div className="min-w-0">
-                                        <div className="text-base font-bold text-white truncate">{avaliado.nome}</div>
-                                        <div className="text-xs text-slate-400 truncate mt-0.5">{avaliado.email}</div>
+                                    <div className="grid grid-cols-2 gap-4 text-xs">
+                                        <div>
+                                            <span className="text-slate-400 block uppercase font-bold text-[10px] tracking-wider mb-1">Cargo</span>
+                                            <span className="text-slate-200 font-semibold text-sm">{avaliado.cargo || 'Colaborador'}</span>
+                                        </div>
+                                        <div>
+                                            <span className="text-slate-400 block uppercase font-bold text-[10px] tracking-wider mb-1">Ciclo</span>
+                                            <span className="text-teal-400 font-semibold text-sm">{cicloAtivo?.nome || 'Ciclo Ativo'}</span>
+                                        </div>
                                     </div>
                                 </div>
-                                <div className="grid grid-cols-2 gap-4 text-xs">
-                                    <div>
-                                        <span className="text-slate-400 block uppercase font-bold text-[10px] tracking-wider mb-1">Cargo</span>
-                                        <span className="text-slate-200 font-semibold text-sm">{avaliado.cargo || 'Colaborador'}</span>
-                                    </div>
-                                    <div>
-                                        <span className="text-slate-400 block uppercase font-bold text-[10px] tracking-wider mb-1">Ciclo</span>
-                                        <span className="text-teal-400 font-semibold text-sm">{cicloAtivo?.nome || 'Ciclo Ativo'}</span>
-                                    </div>
+
+                                <div>
+                                    <button
+                                        onClick={() => setStep(2)}
+                                        className="w-full sm:w-auto px-8 py-3.5 bg-blue-600 hover:bg-blue-500 rounded-xl font-bold text-white transition-all shadow-lg shadow-blue-900/40 text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
+                                    >
+                                        <span>Iniciar Avaliação</span>
+                                        <ArrowRight size={16} />
+                                    </button>
                                 </div>
                             </div>
 
-                            <button
-                                onClick={() => setStep(2)}
-                                className="w-full sm:w-auto px-8 py-3.5 bg-blue-600 hover:bg-blue-500 rounded-xl font-bold text-white transition-all shadow-lg shadow-blue-900/40 text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
-                            >
-                                <span>Iniciar Avaliação</span>
-                                <ArrowRight size={16} />
-                            </button>
+                            {/* Painel Lateral: Régua e Diretrizes */}
+                            <div className="lg:col-span-5 glass-card p-6 sm:p-8 flex flex-col justify-between gap-6 border border-slate-700/60 bg-slate-900/60">
+                                <div>
+                                    <span className="text-[11px] font-bold uppercase tracking-widest text-teal-400 block mb-2">Guia de Classificação</span>
+                                    <h2 className="text-xl font-black text-white mb-2">Régua de Competências (1 a 10)</h2>
+                                    <p className="text-xs sm:text-sm text-slate-400 mb-5 leading-relaxed">
+                                        Utilize os 4 níveis padronizados abaixo para atribuir notas objetivas em cada uma das {totalCompetencias} competências:
+                                    </p>
+
+                                    <div className="space-y-3">
+                                        <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/25 flex items-start gap-3">
+                                            <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-black text-xs shrink-0">1 - 4</span>
+                                            <div>
+                                                <div className="text-xs font-bold text-rose-300">Crítico / Atenção</div>
+                                                <div className="text-[11px] text-slate-300 mt-0.5">Abaixo do esperado; requer plano de ação imediato.</div>
+                                            </div>
+                                        </div>
+                                        <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-start gap-3">
+                                            <span className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-black text-xs shrink-0">5 - 6</span>
+                                            <div>
+                                                <div className="text-xs font-bold text-amber-300">Em Desenvolvimento</div>
+                                                <div className="text-[11px] text-slate-300 mt-0.5">Entrega parcialmente; precisa ganhar consistência.</div>
+                                            </div>
+                                        </div>
+                                        <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-start gap-3">
+                                            <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-black text-xs shrink-0">7 - 8</span>
+                                            <div>
+                                                <div className="text-xs font-bold text-emerald-300">Atingiu o Esperado</div>
+                                                <div className="text-[11px] text-slate-300 mt-0.5">Desempenho sólido e alinhado às expectativas da equipe.</div>
+                                            </div>
+                                        </div>
+                                        <div className="p-3.5 rounded-xl bg-teal-500/10 border border-teal-500/25 flex items-start gap-3">
+                                            <span className="px-2 py-0.5 rounded bg-teal-500/20 text-teal-300 font-black text-xs shrink-0">9 - 10</span>
+                                            <div>
+                                                <div className="text-xs font-bold text-teal-300">Superou Expectativas</div>
+                                                <div className="text-[11px] text-slate-300 mt-0.5">Referência positiva e destaque contínuo na entrega.</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="pt-4 border-t border-white/10 grid grid-cols-2 gap-3 text-xs">
+                                    <div className="bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+                                        <span className="text-[10px] uppercase font-bold text-slate-400 block">Competências</span>
+                                        <strong className="text-base text-white">{totalCompetencias} itens</strong>
+                                    </div>
+                                    <div className="bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+                                        <span className="text-[10px] uppercase font-bold text-slate-400 block">Plano 1:1</span>
+                                        <strong className="text-base text-amber-400">Se média &lt; 7.0</strong>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     )}
 
@@ -189,46 +246,44 @@ const AdminEvaluation = () => {
                     {step === 2 && (
                         <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
                             {/* Resumo do Progresso Flutuante */}
-                            <div className="assessment-summary bg-slate-900/80 backdrop-blur-md p-4 rounded-xl border border-slate-700/60 flex flex-wrap items-center justify-between gap-3 shadow-lg">
-                                <div className="flex items-center gap-2 text-xs">
+                            <div className="assessment-summary bg-slate-900/90 backdrop-blur-md p-4 rounded-xl border border-slate-700/60 flex flex-wrap items-center justify-between gap-4 shadow-lg">
+                                <div className="flex flex-wrap items-center gap-3 text-xs">
                                     <span className="text-slate-400 font-bold uppercase text-[10px] tracking-wider">Avaliando:</span>
-                                    <span className="text-white font-bold bg-white/10 px-2.5 py-1 rounded-md">{avaliado.nome}</span>
+                                    <span className="text-white font-bold bg-white/10 px-3 py-1 rounded-md text-sm">{avaliado.nome}</span>
                                 </div>
+
+                                <div className="flex flex-wrap items-center gap-4 text-[11px]">
+                                    <span className="flex items-center gap-1.5 text-rose-400 font-semibold">
+                                        <span className="w-2 h-2 rounded-full bg-rose-500" /> 1-4 Crítico
+                                    </span>
+                                    <span className="flex items-center gap-1.5 text-amber-400 font-semibold">
+                                        <span className="w-2 h-2 rounded-full bg-amber-500" /> 5-6 Em Desenv.
+                                    </span>
+                                    <span className="flex items-center gap-1.5 text-emerald-400 font-semibold">
+                                        <span className="w-2 h-2 rounded-full bg-emerald-500" /> 7-8 Atingiu
+                                    </span>
+                                    <span className="flex items-center gap-1.5 text-teal-400 font-semibold">
+                                        <span className="w-2 h-2 rounded-full bg-teal-500" /> 9-10 Superou
+                                    </span>
+                                </div>
+
                                 <div className="flex items-center gap-4 text-xs font-bold">
                                     <div className="flex items-center gap-2">
                                         <span className="text-slate-400 uppercase text-[10px] tracking-wider">Média:</span>
-                                        <span className="text-base text-teal-400 font-black">{mediaAtual}</span>
+                                        <span className="text-lg text-teal-400 font-black">{mediaAtual}</span>
                                     </div>
                                     <div className="h-4 w-px bg-white/10" />
                                     <div className="flex items-center gap-2">
                                         <span className="text-slate-400 uppercase text-[10px] tracking-wider">Progresso:</span>
-                                        <span className={`${preenchidas === totalCompetencias ? 'text-emerald-400' : 'text-blue-400'} font-black`}>
+                                        <span className={`${preenchidas === totalCompetencias ? 'text-emerald-400' : 'text-blue-400'} font-black text-sm`}>
                                             {preenchidas} / {totalCompetencias}
                                         </span>
                                     </div>
                                 </div>
                             </div>
 
-                            {/* Régua de Explicação das Notas */}
-                            <div className="bg-slate-900/50 border border-slate-800 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-                                <span className="font-bold text-slate-300 text-[11px] uppercase tracking-wider">Escala:</span>
-                                <div className="flex flex-wrap items-center gap-3 text-[11px]">
-                                    <span className="flex items-center gap-1.5 text-rose-400">
-                                        <span className="w-2 h-2 rounded-full bg-rose-500" /> 1-4 Crítico
-                                    </span>
-                                    <span className="flex items-center gap-1.5 text-amber-400">
-                                        <span className="w-2 h-2 rounded-full bg-amber-500" /> 5-6 Em Desenv.
-                                    </span>
-                                    <span className="flex items-center gap-1.5 text-emerald-400">
-                                        <span className="w-2 h-2 rounded-full bg-emerald-500" /> 7-8 Atingiu
-                                    </span>
-                                    <span className="flex items-center gap-1.5 text-teal-400">
-                                        <span className="w-2 h-2 rounded-full bg-teal-500" /> 9-10 Superou
-                                    </span>
-                                </div>
-                            </div>
-
-                            {/* Cartões de Cada Competência */}
+                            {/* Cartões de Cada Competência em Grid 2 Colunas no Desktop */}
+                            <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
                             {competencias.map(comp => {
                                 const selectedScore = avaliacoes[comp.id];
                                 const badge = getScoreBadge(selectedScore);
@@ -284,6 +339,7 @@ const AdminEvaluation = () => {
                                     </div>
                                 );
                             })}
+                            </div>
 
                             {/* BLOCO CONDICIONAL DE FEEDBACK E PLANO DE AÇÃO */}
                             {preenchidas === totalCompetencias && (parseFloat(mediaAtual) < 7) && (
