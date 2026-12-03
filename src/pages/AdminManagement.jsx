@@ -437,27 +437,27 @@ const AdminManagement = () => {
                                         </span>
                                     </div>
 
-                                    <div className="flex items-center gap-2 pt-1 border-t border-white/5">
+                                    <div className="flex items-center gap-2 pt-2 border-t border-white/5">
                                         <Link
                                             to={`/admin/avaliar?userId=${u.id}`}
-                                            className="flex-1 py-2 px-3 bg-blue-500/15 border border-blue-500/30 hover:bg-blue-500/25 text-blue-400 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all"
+                                            className="flex-1 py-2.5 px-3 bg-blue-500/15 border border-blue-500/30 hover:bg-blue-500/25 text-blue-400 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all"
                                         >
                                             <ClipboardList size={14} />
                                             <span>Avaliar</span>
                                         </Link>
                                         <button
                                             onClick={() => handleEditClick(u)}
-                                            className="flex-1 py-2 px-3 bg-slate-800 border border-slate-700 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all"
+                                            className="flex-1 py-2.5 px-3 bg-slate-800 border border-slate-700 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all"
                                         >
                                             <Edit2 size={14} />
                                             <span>Editar</span>
                                         </button>
                                         <button
                                             onClick={() => handleDeleteClick(u.id)}
-                                            className="p-2 bg-red-500/15 border border-red-500/30 hover:bg-red-500/25 text-red-400 rounded-lg text-xs font-bold flex items-center justify-center transition-all"
+                                            className="w-10 h-10 shrink-0 bg-red-500/15 border border-red-500/30 hover:bg-red-500/25 text-red-400 rounded-lg text-xs font-bold flex items-center justify-center transition-all"
                                             title="Excluir Colaborador"
                                         >
-                                            <Trash2 size={14} />
+                                            <Trash2 size={15} />
                                         </button>
                                     </div>
                                 </div>
@@ -536,20 +536,20 @@ const AdminManagement = () => {
                                         </span>
                                     </div>
 
-                                    <div className="flex items-center gap-2 pt-1 border-t border-white/5">
+                                    <div className="flex items-center gap-2 pt-2 border-t border-white/5">
                                         <button
                                             onClick={() => handleToggleCiclo(c)}
-                                            className={`flex-1 py-2 px-3 border rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${c.fechado ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-400' : 'bg-amber-500/15 border-amber-500/30 text-amber-400'}`}
+                                            className={`flex-1 py-2.5 px-3 border rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${c.fechado ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-400' : 'bg-amber-500/15 border-amber-500/30 text-amber-400'}`}
                                         >
                                             <Power size={14} />
                                             <span>{c.fechado ? 'Reabrir Ciclo' : 'Fechar Ciclo'}</span>
                                         </button>
                                         <button
                                             onClick={() => handleDeleteCiclo(c.id)}
-                                            className="p-2 bg-red-500/15 border border-red-500/30 hover:bg-red-500/25 text-red-400 rounded-lg text-xs font-bold flex items-center justify-center transition-all"
+                                            className="w-10 h-10 shrink-0 bg-red-500/15 border border-red-500/30 hover:bg-red-500/25 text-red-400 rounded-lg text-xs font-bold flex items-center justify-center transition-all"
                                             title="Excluir Ciclo"
                                         >
-                                            <Trash2 size={14} />
+                                            <Trash2 size={15} />
                                         </button>
                                     </div>
                                 </div>
@@ -561,8 +561,8 @@ const AdminManagement = () => {
 
             {/* Notification Toast */}
             {notificacao && (
-                <div className={`fixed bottom-8 right-8 p-4 rounded-xl shadow-2xl flex items-center gap-3 animar-entrada z-50 border ${notificacao.tipo === 'sucesso' ? 'bg-green-900/90 border-green-500/50 text-green-100' : 'bg-red-900/90 border-red-500/50 text-red-100'}`}>
-                    {notificacao.tipo === 'sucesso' ? <Check size={20} /> : <X size={20} />}
+                <div className={`fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-8 sm:right-8 sm:max-w-sm p-4 rounded-xl shadow-2xl flex items-center gap-3 animar-entrada z-50 border ${notificacao.tipo === 'sucesso' ? 'bg-green-900/90 border-green-500/50 text-green-100' : 'bg-red-900/90 border-red-500/50 text-red-100'}`}>
+                    {notificacao.tipo === 'sucesso' ? <Check size={20} className="shrink-0" /> : <X size={20} className="shrink-0" />}
                     <span className="font-bold text-sm">{notificacao.mensagem}</span>
                 </div>
             )}

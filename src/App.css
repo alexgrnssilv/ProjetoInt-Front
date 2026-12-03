@@ -465,12 +465,21 @@
   outline: 0;
   color: #d6e3ee;
   background: transparent;
+  color-scheme: dark;
   font-size: 0.78rem;
   font-weight: 800;
+  cursor: pointer;
 }
 
 .dashboard-filter option {
-  color: #102033;
+  color: #e6eef7;
+  background-color: #0d1a29;
+}
+
+.dashboard-filter option:checked,
+.dashboard-filter option:hover {
+  background-color: #16334a;
+  color: #5dd6c8;
 }
 
 .metric-grid {
@@ -2961,6 +2970,15 @@
 
   .admin-brand-text small {
     display: none;
+  }
+
+  .management-page,
+  .management-page[style] {
+    padding: 0 1rem 3rem !important;
+  }
+
+  .management-forms > .glass-card {
+    padding: 1.25rem;
   }
 }
 
