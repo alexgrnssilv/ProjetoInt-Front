@@ -138,46 +138,46 @@ const AdminEvaluation = () => {
         <main className="page-shell assessment-page-wrapper">
             <Navbar />
 
-            <div className="assessment-page w-full flex justify-center items-start px-2 sm:px-6 pb-12">
-                <div className="assessment-shell w-full max-w-3xl">
+            <div className="assessment-page w-full flex justify-center items-start px-3 sm:px-6 pb-12">
+                <div className="assessment-shell w-full max-w-4xl">
                     {/* ETAPA 1: APRESENTAÇÃO */}
                     {step === 1 && (
                         <div className="assessment-intro glass-card p-6 sm:p-10 text-center relative overflow-hidden">
-                            <div className="w-16 h-16 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center mx-auto mb-5 shadow-lg shadow-blue-500/5">
+                            <div className="w-16 h-16 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center mx-auto mb-6 shadow-lg shadow-blue-500/5">
                                 <ClipboardList size={32} />
                             </div>
-                            <span className="page-kicker">Liderança Direta</span>
-                            <h1 className="text-2xl sm:text-3xl font-black mb-3">Avaliação de Desempenho</h1>
-                            <p className="text-slate-400 text-sm max-w-lg mx-auto mb-6">
+                            <span className="page-kicker block mb-2">Liderança Direta</span>
+                            <h1 className="text-2xl sm:text-3xl font-black mb-4 text-white">Avaliação de Desempenho</h1>
+                            <p className="text-slate-300 text-sm sm:text-base max-w-lg mx-auto mb-8 leading-relaxed">
                                 Avalie com precisão as competências do colaborador. Esta avaliação possui peso de 50% na consolidação dos resultados do ciclo.
                             </p>
 
                             {/* Cartão de Detalhes do Avaliado */}
-                            <div className="bg-slate-900/60 border border-slate-700/60 rounded-2xl p-4 sm:p-5 text-left mb-6 max-w-md mx-auto">
-                                <div className="flex items-center gap-3.5 mb-3 pb-3 border-b border-white/5">
-                                    <div className="w-11 h-11 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center shrink-0">
-                                        <UserCircle2 size={26} />
+                            <div className="bg-slate-900/70 border border-slate-700/70 rounded-2xl p-5 sm:p-6 text-left mb-8 max-w-md mx-auto shadow-inner">
+                                <div className="flex items-center gap-4 mb-4 pb-4 border-b border-white/10">
+                                    <div className="w-12 h-12 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center shrink-0">
+                                        <UserCircle2 size={28} />
                                     </div>
-                                    <div>
-                                        <div className="text-sm font-bold text-white">{avaliado.nome}</div>
-                                        <div className="text-xs text-slate-400">{avaliado.email}</div>
+                                    <div className="min-w-0">
+                                        <div className="text-base font-bold text-white truncate">{avaliado.nome}</div>
+                                        <div className="text-xs text-slate-400 truncate mt-0.5">{avaliado.email}</div>
                                     </div>
                                 </div>
-                                <div className="grid grid-cols-2 gap-2 text-xs">
+                                <div className="grid grid-cols-2 gap-4 text-xs">
                                     <div>
-                                        <span className="text-slate-500 block uppercase font-bold text-[10px]">Cargo</span>
-                                        <span className="text-slate-300 font-semibold">{avaliado.cargo || 'Colaborador'}</span>
+                                        <span className="text-slate-400 block uppercase font-bold text-[10px] tracking-wider mb-1">Cargo</span>
+                                        <span className="text-slate-200 font-semibold text-sm">{avaliado.cargo || 'Colaborador'}</span>
                                     </div>
                                     <div>
-                                        <span className="text-slate-500 block uppercase font-bold text-[10px]">Ciclo</span>
-                                        <span className="text-teal-400 font-semibold">{cicloAtivo?.nome || 'Ciclo Ativo'}</span>
+                                        <span className="text-slate-400 block uppercase font-bold text-[10px] tracking-wider mb-1">Ciclo</span>
+                                        <span className="text-teal-400 font-semibold text-sm">{cicloAtivo?.nome || 'Ciclo Ativo'}</span>
                                     </div>
                                 </div>
                             </div>
 
                             <button
                                 onClick={() => setStep(2)}
-                                className="w-full sm:w-auto px-8 py-3.5 bg-blue-600 hover:bg-blue-500 rounded-xl font-bold text-white transition-all shadow-lg shadow-blue-900/40 text-sm inline-flex items-center justify-center gap-2"
+                                className="w-full sm:w-auto px-8 py-3.5 bg-blue-600 hover:bg-blue-500 rounded-xl font-bold text-white transition-all shadow-lg shadow-blue-900/40 text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
                             >
                                 <span>Iniciar Avaliação</span>
                                 <ArrowRight size={16} />
@@ -287,11 +287,11 @@ const AdminEvaluation = () => {
 
                             {/* BLOCO CONDICIONAL DE FEEDBACK E PLANO DE AÇÃO */}
                             {preenchidas === totalCompetencias && (parseFloat(mediaAtual) < 7) && (
-                                <div className="action-plan score-panel glass-card p-6 sm:p-8 border-amber-500/30 shadow-lg animate-in fade-in slide-in-from-bottom-6 duration-500">
+                                <div className="action-plan glass-card p-6 sm:p-8 border-amber-500/30 shadow-lg animate-in fade-in slide-in-from-bottom-6 duration-500">
                                     <div className="mb-6">
-                                        <span className="text-[10px] font-bold uppercase text-amber-400 tracking-wider">Atenção Necessária</span>
-                                        <h3 className="text-xl font-black text-white mb-1.5">Plano de Ação e Feedback 🎯</h3>
-                                        <p className="text-slate-300 text-xs sm:text-sm">
+                                        <span className="text-[11px] font-bold uppercase text-amber-400 tracking-wider block mb-1">Atenção Necessária</span>
+                                        <h3 className="text-xl font-black text-white mb-2">Plano de Ação e Feedback</h3>
+                                        <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
                                             A média geral do colaborador ficou abaixo de 7.0 ({mediaAtual}). Defina as expectativas e os pontos de melhoria para acompanhar sua evolução.
                                         </p>
                                     </div>
@@ -312,40 +312,51 @@ const AdminEvaluation = () => {
                                                         key={exp.id}
                                                         type="button"
                                                         onClick={() => setExpectativa(exp.id)}
-                                                        className={`p-3.5 rounded-xl border text-left transition-all ${expectativa === exp.id ? exp.active : exp.color + ' hover:border-slate-500'}`}
+                                                        className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${expectativa === exp.id ? exp.active : exp.color + ' hover:border-slate-500'}`}
                                                     >
                                                         <div className="font-bold text-xs mb-1">{exp.label}</div>
-                                                        <div className="text-[10px] opacity-80">{exp.desc}</div>
+                                                        <div className="text-[11px] opacity-85 leading-snug">{exp.desc}</div>
                                                     </button>
                                                 ))}
                                             </div>
                                         </div>
 
                                         <div>
-                                            <label className="block text-xs font-bold text-slate-300 mb-2 uppercase tracking-wider">
+                                            <label className="block text-xs font-bold text-slate-300 mb-2.5 uppercase tracking-wider">
                                                 O que o colaborador precisa melhorar? (Feedback Construtivo)
                                             </label>
                                             <textarea
                                                 value={feedbackTexto}
                                                 onChange={(e) => setFeedbackTexto(e.target.value)}
-                                                className="w-full h-28 bg-slate-900/90 border border-slate-700/80 rounded-xl p-3.5 text-white placeholder-slate-500 text-sm focus:border-teal-400 focus:ring-1 focus:ring-teal-400 outline-none resize-none transition-all"
+                                                className="w-full h-32 bg-slate-900/90 border border-slate-700/80 rounded-xl p-4 text-white placeholder-slate-500 text-sm focus:border-teal-400 focus:ring-1 focus:ring-teal-400 outline-none resize-none transition-all leading-relaxed"
                                                 placeholder="Ex: Identifiquei que na última sprint as entregas atrasaram devido à falta de comunicação prévia. Recomendo alinhar expectativas diariamente..."
                                             />
                                         </div>
 
-                                        <div className="flex items-center gap-3.5 bg-slate-900/60 p-4 rounded-xl border border-slate-800">
-                                            <button
-                                                type="button"
-                                                onClick={() => setAgendarReuniao(!agendarReuniao)}
-                                                className={`w-6 h-6 rounded-md border flex items-center justify-center transition-all ${agendarReuniao ? 'bg-teal-500 border-teal-500 text-slate-900' : 'bg-transparent border-slate-600 hover:border-slate-400'}`}
+                                        <button
+                                            type="button"
+                                            onClick={() => setAgendarReuniao(!agendarReuniao)}
+                                            aria-pressed={agendarReuniao}
+                                            className={`w-full flex items-center gap-4 p-4 rounded-xl border text-left transition-all cursor-pointer ${
+                                                agendarReuniao
+                                                    ? 'bg-teal-500/10 border-teal-400/60'
+                                                    : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'
+                                            }`}
+                                        >
+                                            <span
+                                                className={`w-6 h-6 shrink-0 rounded-md border-2 flex items-center justify-center transition-all ${
+                                                    agendarReuniao
+                                                        ? 'bg-teal-500 border-teal-400 text-slate-950'
+                                                        : 'bg-slate-950/60 border-slate-500 text-transparent'
+                                                }`}
                                             >
-                                                {agendarReuniao && <CheckCircle2 size={16} />}
-                                            </button>
-                                            <div>
-                                                <div className="font-bold text-xs text-slate-200">Agendar Reunião de Alinhamento 1:1</div>
-                                                <div className="text-[11px] text-slate-400">Envia um alerta ao colaborador sugerindo uma reunião para repassar este feedback.</div>
+                                                {agendarReuniao && <CheckCircle2 size={15} strokeWidth={2.75} />}
+                                            </span>
+                                            <div className="min-w-0">
+                                                <div className="font-bold text-sm text-slate-100">Agendar Reunião de Alinhamento 1:1</div>
+                                                <div className="text-xs text-slate-400 mt-0.5">Envia um alerta ao colaborador sugerindo uma reunião para repassar este feedback.</div>
                                             </div>
-                                        </div>
+                                        </button>
                                     </div>
                                 </div>
                             )}

@@ -806,8 +806,9 @@
 .dashboard-page {
   position: relative;
   isolation: isolate;
-  width: min(100%, 1440px);
-  padding-top: 0;
+  width: 100%;
+  max-width: 100%;
+  padding: 0 clamp(1.25rem, 3vw, 3rem) 3rem;
   background: transparent;
 }
 
@@ -1585,10 +1586,16 @@
   background-size: auto, auto, 3rem 3rem, 3rem 3rem;
 }
 
+.management-page {
+  width: 100%;
+  max-width: 100% !important;
+  padding: 0 clamp(1.25rem, 3vw, 3rem) 4rem !important;
+}
+
 .management-page[style],
 .feedback-page[style] {
-  max-width: 1280px !important;
-  padding: 2rem clamp(1rem, 4vw, 3rem) 4rem !important;
+  max-width: 100% !important;
+  padding: 0 clamp(1.25rem, 3vw, 3rem) 4rem !important;
 }
 
 .management-header,
@@ -1780,13 +1787,15 @@
 }
 
 .assessment-page {
+  width: 100%;
   min-height: 100vh;
-  padding: 2rem 1rem 5rem;
+  padding: 0.5rem clamp(1rem, 3vw, 3rem) 5rem;
 }
 
 .assessment-shell {
-  width: min(100%, 52rem) !important;
-  padding-top: 1rem !important;
+  width: min(100%, 62rem) !important;
+  padding-top: 0.5rem !important;
+  margin: 0 auto;
 }
 
 .assessment-intro,
@@ -1822,13 +1831,9 @@
   font-family: "Outfit", sans-serif;
 }
 
-.score-panel button {
-  min-width: 3rem;
-  min-height: 3rem;
-  border-radius: 0.55rem;
-}
-
 .action-plan {
+  padding: clamp(1.5rem, 3vw, 2.25rem) !important;
+  background: rgba(13, 26, 41, 0.92) !important;
   border-color: rgba(243, 197, 107, 0.35) !important;
 }
 
@@ -1946,17 +1951,19 @@
 }
 
 .assessment-page .assessment-intro h1 {
-  max-width: 18ch;
+  max-width: 22ch;
   margin-right: auto;
   margin-left: auto;
-  font-size: clamp(2rem, 5vw, 3rem);
-  line-height: 1;
+  margin-bottom: 1rem;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1.2;
 }
 
 .assessment-page .assessment-intro > p {
-  max-width: 34rem;
+  max-width: 36rem;
   margin-right: auto;
   margin-left: auto;
+  margin-bottom: 1.75rem;
   line-height: 1.7;
 }
 
@@ -1980,12 +1987,6 @@
 
 .assessment-page .score-panel > div:last-child {
   justify-content: flex-start;
-}
-
-.assessment-page .score-panel button {
-  border-width: 1px;
-  border-color: #2a4056;
-  background: #122235;
 }
 
 .assessment-page .score-panel button:hover {
@@ -2611,10 +2612,12 @@
    ===================================================== */
 
 .admin-navbar-shell {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 40;
-  width: 100%;
-  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
 }
 
 .admin-navbar-inner {
@@ -2622,12 +2625,13 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 4.25rem;
-  padding: 0.75rem 1.25rem;
-  background: rgba(13, 26, 42, 0.88);
-  border: 1px solid rgba(93, 214, 200, 0.18);
-  border-radius: 0.85rem;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
+  width: 100%;
+  min-height: 4.5rem;
+  padding: 0.75rem clamp(1.25rem, 3vw, 3rem);
+  background: rgba(11, 22, 36, 0.92);
+  border-bottom: 1px solid rgba(93, 214, 200, 0.18);
+  border-radius: 0;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
